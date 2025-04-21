@@ -13,6 +13,10 @@ TODO
 
 Throughout the documentation you will find terms which might not be self-explanatory.
 
+**Handler**: the Godot node which processes your dialogue file.
+
+**Node**: a section of your dialogue which can be jumped to.
+
 **Reply / response**: One of the text choices given to the player to select.
 
 **Command**: a general name for code snippets `{% x = 7 %}` and special directives - e.g. `{% finish %}`.
