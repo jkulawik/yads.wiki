@@ -7,7 +7,14 @@ TODO
 
 ## Features
 
-TODO
+- Node-based nonlinearity; you can jump to any node from anywhere in the dialogue
+- BBCode support; the script syntax does not collide with BBCode, meaning you can put it in the scripts directly
+- Character changes
+- Player replies / choices
+- Conditional text and replies
+- Executing code from the dialogue script
+- Custom script functions
+- GUI customization with a a fully realized example GUI
 
 ## Terminology
 
@@ -15,7 +22,7 @@ Throughout the documentation you will find terms which might not be self-explana
 
 **Handler**: the Godot node which processes your dialogue file.
 
-**Node**: a section of your dialogue which can be jumped to.
+**Node**: a section of your dialogue which can be jumped to. Not to be confused with regular Godot nodes.
 
 **Reply / response**: One of the text choices given to the player to select.
 
