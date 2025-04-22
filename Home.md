@@ -15,6 +15,8 @@ TODO
 - Executing code from the dialogue script
 - Custom script functions
 - GUI customization with a a fully realized example GUI
+- Syntax highlighter for the Godot editor
+- Partial compability with Jinja templates; this enables partial syntax highlighting in Github docs and VS Code.
 
 ## Terminology
 
