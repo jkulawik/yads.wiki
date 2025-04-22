@@ -55,6 +55,7 @@ This can be implemented with custom functions or by storing each emotion as a se
 but it might become a dedicated feature in the future.
 
 ## Replies
+Replies are denoted by starting a line with `->`.
 The handler searches for replies after displaying a text block and displays them for the player to choose - if any are found.
 
 If none of the replies jump to another node or finish dialogue, the dialogue will continue from the next text block.
