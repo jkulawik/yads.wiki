@@ -73,6 +73,7 @@ This is a text block, which will appear after picking a reply.
 
 Both commands and conditional statements are surrounded by `{%` and `%}`.
 They can be added both to regular text and replies.
+Each of them can have multiple commands, this is done by simply adding another one in a new line.
 
 Commands under text blocks are ran after the player interacts with the displayed text.
 Commands under replies will run when clicking the reply.
@@ -107,8 +108,9 @@ This text will set x to 3.
 
 -> Set x to 4.
 	{% x = 4 %}
--> Set x to 5.
+-> Set x to 5 and y to 9.
 	{% x = 5 %}
+	{% y = 9 %}
 -> End conversation.
 	{% finish %}
 ```
