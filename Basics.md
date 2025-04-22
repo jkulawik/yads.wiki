@@ -115,7 +115,7 @@ This text will set x to 3.
 	{% finish %}
 ```
 
-## Example
+## Example dialogue
 
 Based on what we learned so far, we can create this simple dialogue:
 
