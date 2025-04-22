@@ -94,7 +94,6 @@ In short, when accessing a variable in a condition, it is advised to first make 
 
 Conditions can contain any of the previously covered content.
 If the condition is evaluated to true, the contents are added to the dialogue queue.
-Otherwise they are discarded.
 
 ```jinja
 {% if x == 1 %}
@@ -114,10 +113,6 @@ TODO
 ## Advanced mixing
 
 There are some things to keep in mind when doing more exotic combinations of conditions, their contents and the blocks that surround them.
-
-### Optional text in the middle
-
-TODO: reply, conditional text with reply, then another reply
 
 ### Resolving blocks when searching for replies
 
@@ -147,7 +142,7 @@ For the sake of simplicity, we'll give only one choice to the player.
 
 However, if your conditional block contains a reply as the first block inside one of the branches,
 the conditional statement will have to be resolved before the player makes a choice,
-which can result in unexpected behavior.
+which can result in confusion.
 
 ```jinja
 -> Set b to 7.
@@ -162,9 +157,9 @@ searching for replies.
 	You can put a text block or more replies here too, but what
 matters is that the first part is a reply.
 {% elseif b == 99 %}
-	By extension, putting a text block here
-and a reply afterwards would not cause the block to be resolved early.
-
+	Putting a text block here
+and a reply afterwards would not cause the block to be resolved early
+(if the previous block wasn't present).
 	-> This is ok.
 {% else %}
 	This is the text that will end up appearing,
@@ -173,5 +168,23 @@ and at that time the value of b was still 9, not 7.
 {% endif %}
 
 ```
-This behavior should not be an issue in regular dialogue, but is something worth keeping in mind.
-It is also another argument why you should be careful with combinations of block types inside and after conditional statements.
+
+This behavior should not be an issue in regular dialogue, but is something worth keeping in mind while debugging.
+It is also an argument why you should be careful with combinations of block types inside and after conditional statements.
+
+### Replies after conditional blocks with mixed content
+
+```jinja
+Some text.
+-> Reply 1.
+{% if x == 1 %}
+	More text.
+	-> Reply 2.
+{% endif %}
+-> Reply 3.
+```
+The handler will only show Reply 1, because it will see that the conditional block can't return a reply as its first block.
+It will then evaluate the condition and ???
+
+TODO test this
+
