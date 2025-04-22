@@ -108,7 +108,40 @@ If the condition is evaluated to true, the contents are added to the dialogue qu
 
 This can be used to implement a "main dialogue menu" or dialogues with resumable state.
 
-TODO
+## Example dialogue
+
+This dialogue will let the player exit conversation at first, and then resume it with a different text.
+If the player reads the exposition, coming back to the dialogue will result in the NPC saying to come back later.
+
+```jinja
+=== router
+# Let's suppose we have defined these constants in our integration script.
+# They will likely just correspond to 0,1,2 but are more readable as named constants
+{% diego_exposition_state ?= NOT_STARTED %}
+
+{% if diego_exposition_state == NOT_STARTED %}
+	Hey new guy, need some help?
+	-> Yeah, I could use some.
+	{% goto exposition %}
+	-> I can figure it out.
+	{% diego_exposition_state = IN_PROGRESS %}
+	{% finish %}
+{% elseif diego_exposition_state == IN_PROGRESS %}
+	Changed your mind?
+	-> Yes, I need help after all.
+	{% goto exposition %}
+	-> Nevermind.
+	{% finish %}
+{% elseif diego_exposition_state == FINISHED %}
+	That's all I have for now, see you later.
+{% endif %}
+
+=== exposition
+Diego:
+Imagine this is a lengthy piece of exposition dialogue...
+That's all for now, see you later.
+{% diego_exposition_state = FINISHED %}
+```
 
 ## Advanced mixing
 
