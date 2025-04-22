@@ -120,6 +120,7 @@ If the player reads the exposition, coming back to the dialogue will result in t
 {% diego_exposition_state ?= NOT_STARTED %}
 
 {% if diego_exposition_state == NOT_STARTED %}
+	Diego:
 	Hey new guy, need some help?
 	-> Yeah, I could use some.
 	{% goto exposition %}
@@ -127,12 +128,14 @@ If the player reads the exposition, coming back to the dialogue will result in t
 	{% diego_exposition_state = IN_PROGRESS %}
 	{% finish %}
 {% elseif diego_exposition_state == IN_PROGRESS %}
+	Diego:
 	Changed your mind?
 	-> Yes, I need help after all.
 	{% goto exposition %}
 	-> Nevermind.
 	{% finish %}
 {% elseif diego_exposition_state == FINISHED %}
+	Diego:
 	That's all I have for now, see you later.
 {% endif %}
 
