@@ -33,7 +33,7 @@ If it cannot, the search for replies is finished.
 
 This behavior is important in the following example:
 
-```liquid
+```jinja
 {% b ?= 9 %}
 
 For the sake of simplicity, we'll give only one choice to the player.
@@ -49,7 +49,7 @@ However, if your conditional block contains a reply as the first block inside on
 the conditional statement will have to be resolved before the player makes a choice,
 which can result in unexpected behavior.
 
-```liquid
+```jinja
 -> Set b to 7.
 	{% b = 7 %}
 
