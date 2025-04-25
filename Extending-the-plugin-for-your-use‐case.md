@@ -1,0 +1,1 @@
+There's all sorts of dialogue features in games, and YADS aims to be flexible in how it can be used.
