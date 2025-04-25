@@ -211,6 +211,7 @@ It is also an argument why you should be careful with combinations of block type
 ### Replies after conditional blocks with mixed content
 
 ```jinja
+{% x ?= 1 %}
 Some text.
 -> Reply 1.
 {% if x == 1 %}
@@ -218,9 +219,13 @@ Some text.
 	-> Reply 2.
 {% endif %}
 -> Reply 3.
+
+Even more text.
 ```
 The handler will only show Reply 1, because it will see that the conditional block can't return a reply as its first block.
-It will then evaluate the condition and ???
+It will then evaluate the condition, show the text and then give the player Reply 2 and Reply 3, and then show the last text block.
 
-TODO test this
+However, if the condition is not fulfilled (e.g. set x to 2), only Reply 1 will be shown, because the handler will only evaluate replies up until the conditional block with regular text. Reply 3 will be skipped entirely, because after selecting the reply the handler looks for regular text to display.
+
+As such, it is recommended to avoid this kind of mixing text and replies.
 
