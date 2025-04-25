@@ -46,17 +46,9 @@ Like this:
 Such usage will not cause the whole line to be considered a character change.
 ```
 
-YADS does not impose its own concept of a character on you.
-The default implementation of the GUI only changes the displayed character name.
-The handler emits emits a signal with the character name, and reacting to that signal lets you customize
-the behavior of your GUI to whatever you want. For example:
-- Changing camera angles
-- Changing character portraits
-- Separate speech bubbles for multiple characters
+More about character changes in [Extending the plugin for your use-case][2].
 
-At the moment the only limitation is character emotes (e.g. portraits with reactions or special animations).
-This can be implemented with custom functions or by storing each emotion as a separate character and trimming their name,
-but it might become a dedicated feature in the future.
+[2]: https://github.com/jkulawik/yads/wiki/Extending-the-plugin-for-your-use%E2%80%90case
 
 ## Replies
 Replies are denoted by starting a line with `->`.
