@@ -73,11 +73,19 @@ func get_item_count(item_id: String):
 Now you can do stuff like this in dialogue:
 
 ```liquid
+=== example1
 Something is about to go down!
 {% some_event.emit() %}
 
 
 {% if get_item_count("turnip") > 5 %}
 You have enough turnips, I'll let you pass.
+{% endif %}
+
+=== example2
+{% tutorial ?= NOT_STARTED %}
+
+{% if tutorial == IN_PROGRESS %}
+Oh, you're back?
 {% endif %}
 ```
