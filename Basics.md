@@ -1,3 +1,7 @@
+## Dialogue files
+
+YADS dialogue files are simple text files. Godot seems to not have a way of registering custom text file extensions, so the plugin work on `.txt` files - I name mine `.yads.txt` for some extra clarity.
+
 ## Basic syntax
 
 Lines starting with `#` are comments.
