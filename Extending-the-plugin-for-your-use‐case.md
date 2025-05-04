@@ -31,9 +31,9 @@ I suggest creating a map of character name -> portrait texture, or maybe a custo
 
 Similar to character portraits, but change the active camera. This will of course require set-up specific to a scene you're crafting.
 
-Camera angles don't have to be limited to 
+Camera angles don't have to be limited to one per character, but show any part of a scene. For such cases, it would be better to emit a signal via script snippets rather than use the character names.
 
-To connect the camera changes to dialogue, I suggest emitting a signal from the script executor and then connecting to it from the scene which changes camera. If you want to do this on character change and your scene doesn't have a clear access to the handler node, you can re-emit the signal via a singleton.
+To connect the camera changes to dialogue, connecting to an executor signal from the scene which changes camera. If you want to do this on character change and your scene doesn't have a clear access to the handler node, you can re-emit the signal from the handler via a singleton.
 
 ### Separate speech bubbles for multiple characters
 
