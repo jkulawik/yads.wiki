@@ -31,15 +31,15 @@ I suggest creating a map of character name -> portrait texture, or maybe a custo
 
 Similar to character portraits, but change the active camera. This will of course require set-up specific to a scene you're crafting.
 
-Camera angles don't have to be limited to one per character, but show any part of a scene. For such cases, it would be better to emit a signal via script snippets rather than use the character names.
+Camera angles don't have to be limited to one per character, but can show any part of a scene. For such cases, it would be better to emit a signal via script snippets rather than use the character names.
 
-To connect the camera changes to dialogue, connecting to an executor signal from the scene which changes camera. If you want to do this on character change and your scene doesn't have a clear access to the handler node, you can re-emit the signal from the handler via a singleton.
+To connect the camera changes to dialogue, connecting to an executor signal from the scene which changes camera. If you want to do this on character change and your scene doesn't have a clear access to the handler node, you can re-emit the signal from the handler via a singleton or use a group call.
 
 ### Separate speech bubbles for multiple characters
 
 This would take a fair bit of finessing, but you could create a GUI which attaches to characters and shows the current line on the appropriate one based on their name.
 
-If I was to implement this, I would re-implement the dialogue GUI script which would emit signals with text (via a singleton) to speech bubbles instead of directly setting the text on a single instance of a dialogue label.
+If I was to implement this, I would re-implement the dialogue GUI script which would use a group call with text to speech bubbles instead of directly setting the text on a single instance of a dialogue label. The group call would also forward the current character in order to route the text to the appropriate bubble.
 The speech bubbles would be attached to each character manually and hide when the entry is finished showing.
 
 ### Character emotes
