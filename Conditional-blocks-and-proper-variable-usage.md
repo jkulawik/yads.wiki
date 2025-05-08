@@ -1,7 +1,7 @@
 ## Basic syntax
 
 The syntax for conditionals is the same as for commands,
-but starts with the `if|elseif|else` keywords. An `endif` block is needed at the end.
+but starts with the `if|elif|else` keywords. An `endif` block is needed at the end.
 The remainder of the expression is evaluated for being true or false.
 Nested conditions are not supported at the moment.
 
@@ -9,25 +9,25 @@ Nested conditions are not supported at the moment.
 {% if x == 1 %}
 	Conditional text.
 	Tabs are for formatting only and aren't a part of the syntax.
-{% elseif x == 2 %}
+{% elif x == 2 %}
 	Another version of the text.
 {% else %}
 	Default version of the text.
 {% endif %}
 ```
 
-The `elseif` and `else` parts are optional. The `elseif` part can repeat as many times as you want.
+The `elif` and `else` parts are optional. The `elif` part can repeat as many times as you want.
 ```jinja
 {% if x == 1 %}
-	Both the elseif and else segment are optional.
+	Both the elif and else segment are optional.
 {% endif %}
 ```
 ```jinja
 {% if x == 1 %}
 Conditional text.
-{% elseif x == 2 %}
+{% elif x == 2 %}
 Another version of the text.
-{% elseif x == 3 %}
+{% elif x == 3 %}
 Yet another version of the text.
 {% endif %}
 ```
@@ -127,14 +127,14 @@ If the player reads the exposition, coming back to the dialogue will result in t
 	-> I can figure it out.
 	{% diego_exposition_state = IN_PROGRESS %}
 	{% finish %}
-{% elseif diego_exposition_state == IN_PROGRESS %}
+{% elif diego_exposition_state == IN_PROGRESS %}
 	Diego:
 	Changed your mind?
 	-> Yes, I need help after all.
 	{% goto exposition %}
 	-> Nevermind.
 	{% finish %}
-{% elseif diego_exposition_state == FINISHED %}
+{% elif diego_exposition_state == FINISHED %}
 	Diego:
 	That's all I have for now, see you later.
 {% endif %}
@@ -186,13 +186,13 @@ which can result in confusion.
 
 {% if b == 7 %}
 	Common sense will say this would appear - but it won't.
-{% elseif b == 4 %}
+{% elif b == 4 %}
 	-> This reply will cause the conditions to be resolved while
 searching for replies.
 
 	You can put a text block or more replies here too, but what
 matters is that the first part is a reply.
-{% elseif b == 99 %}
+{% elif b == 99 %}
 	Putting a text block here
 and a reply afterwards would not cause the block to be resolved early
 (if the previous block wasn't present).
