@@ -10,7 +10,7 @@ You can connect to that signal externally to do things outside of the GUI,
 and the GUI has a function which can be overriden to implement such custom logic:
 
 ```gdscript
-func _on_character_changed(char_name: String):
+func on_character_changed(char_name: String):
 	pass
 ```
 
