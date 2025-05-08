@@ -6,6 +6,9 @@ YADS has very few requirements to how your GUI scene is structured. These are:
 * The GUI script identifies its interactive parts using unique names (`%` operator in Godot); thus they require you to have nodes with unique names: `ResponsesMenu` which holds the responses (a VBoxContainer) and `ResponseExample`, which is a Button type that gets cloned and filled with dialogue choices from your dialogue files. This allows you to structure your GUI scene any way you like.
 
 The simplest way to get started is to just copy the example scene and edit it to your liking.
+The GUI properties can all be changed without restrictions (although keep in mind that text has to fit inside!) - you can stretch, reposition and stylize (apply Themes) in any way you want.
+The structure of the scene can also be changed (for example when wanting an extra background or MarginContainer), as long as you keep the parts which are hooked up to the script.
+Specifically, `DialogueLabel` and its parts should not be deleted without changing its script, and the unique nodes mentioned above have to remain in the script.
 
 ## Part 2: the code
 
