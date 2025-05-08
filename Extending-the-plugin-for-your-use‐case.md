@@ -3,11 +3,11 @@ There's all sorts of dialogue features in games, and YADS aims to be flexible in
 ## A note about character changes
 
 YADS does not impose its own concept of a character on you.
-The default implementation of the GUI only changes the displayed character name.
 The handler emits emits a signal with the character name, and reacting to that signal lets you customize
 the behavior of your GUI to whatever you want.
-You can connect to that signal externally to do things outside of the GUI,
-and the GUI has a function which can be overriden to implement such custom logic:
+
+You can connect to that signal externally to do things outside of the GUI (e.g. next to the handler node)
+or from inside the GUI by overriding one of its functions:
 
 ```gdscript
 func on_character_changed(char_name: String):
