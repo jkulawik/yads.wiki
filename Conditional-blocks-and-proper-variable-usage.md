@@ -1,3 +1,4 @@
+
 ## Basic syntax
 
 The syntax for conditionals is the same as for commands,
@@ -5,7 +6,7 @@ but starts with the `if|elif|else` keywords. An `endif` block is needed at the e
 The remainder of the expression is evaluated for being true or false.
 Nested conditions are not supported at the moment.
 
-```jinja
+```jinja2
 {% if x == 1 %}
 	Conditional text.
 	Tabs are for formatting only and aren't a part of the syntax.
