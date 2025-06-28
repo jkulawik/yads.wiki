@@ -4,6 +4,7 @@ Welcome to the documentation of Yet Another Dialogue System!
 YADS is a lightweight, text-based dialogue system for Godot 4.
 
 For questions and help I invite you to the [YADS Discord server](https://discord.gg/z7PMawMHPs).
+Issues can be reported there or directly in this repository.
 
 ## Features
 
