@@ -46,6 +46,12 @@ Like this:
 Such usage will not cause the whole line to be considered a character change.
 ```
 
+Character changes can contain metadata which you can use to control your scene:
+```
+Person A (relaxed, camera_2):
+It's alright.
+```
+
 More about character changes in [Extending the plugin for your use-case][2].
 
 [2]: https://github.com/jkulawik/yads/wiki/Extending-the-plugin-for-your-use%E2%80%90case
