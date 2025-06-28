@@ -1,22 +1,22 @@
-Welcome to the YADS wiki!
+# YADS Wiki
+Welcome to the documentation of Yet Another Dialogue System!
 
+YADS is a lightweight, text-based dialogue system for Godot 4.
 
-## Introduction
-
-TODO
+For questions and help I invite you to the [YADS Discord server](https://discord.gg/z7PMawMHPs).
 
 ## Features
 
-- Node-based nonlinearity; you can jump to any node from anywhere in the dialogue
+- Node-based nonlinearity; you can jump to any text node from anywhere in the dialogue
 - BBCode support; the script syntax does not collide with BBCode, meaning you can put it in the scripts directly
-- Character changes
+- Character changes with metadata
 - Player replies / choices
 - Conditional text and replies
 - Executing code from the dialogue script
-- Custom script functions
+- Easily add and integrate custom script functions
 - GUI customization with a a fully realized example GUI
 - Syntax highlighter for the Godot editor
-- Partial compability with Jinja templates; this enables partial syntax highlighting in Github docs and VS Code.
+- Partial compability with Jinja templates; this enables a degree of syntax highlighting in Github docs and VS Code.
 
 ## Terminology
 
