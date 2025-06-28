@@ -17,6 +17,7 @@ Issues can be reported there or directly in this repository.
 - Easily add and integrate custom script functions
 - GUI customization with a a fully realized example GUI
 - Syntax highlighter for the Godot editor
+- gettext / PO file translations
 - Partial compability with Jinja templates; this enables a degree of syntax highlighting in Github docs and VS Code.
 
 ## Terminology
