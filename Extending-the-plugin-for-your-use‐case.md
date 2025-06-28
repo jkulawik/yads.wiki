@@ -3,16 +3,28 @@ There's all sorts of dialogue features in games, and YADS aims to be flexible in
 ## A note about character changes
 
 YADS does not impose its own concept of a character on you.
-The handler emits emits a signal with the character name, and reacting to that signal lets you customize
-the behavior of your GUI to whatever you want.
+The handler emits emits a signal with the character name and optional metadata tags.
+Reacting to that signal lets you customize the behavior of your GUI to whatever you want.
+The syntax for this is as follows:
 
-You can connect to that signal externally to do things outside of the GUI (e.g. next to the handler node)
-or from inside the GUI by overriding one of its functions:
+```
+Person A (relaxed, camera_2):
+It's alright.
+```
+
+This will emit a signal with this data: `"Person A", ["relaxed", "camera_2"]`.
+You can react to this signal by:
+- connecting to it signal externally
+(e.g. by connecting this signal to another in the editor to change camera mid-dialogue)
+- making a custom GUI and overriding one of its functions, and then using the GUI script to do things:
 
 ```gdscript
-func on_character_changed(char_name: String):
+func _on_character_changed(char_name: String, meta: Array):
 	pass
 ```
+
+Note that you can change to the same character multiple times if you want to have
+them keep talking but trigger multiple effects in a sequence.
 
 ## A note about handlers
 
@@ -23,40 +35,82 @@ you can create multiple handler implementations which have different GUIs.
 
 Here's some of my ideas how you can utilize the plugin to implement certain features.
 
-### Character portraits
+### Character portraits and emotes
 
-I suggest creating a map of character name -> portrait texture, or maybe a custom resource file if you want to store more data along with the portrait. Based on the signal emitted, you can show the appropriate portrait.
+I.E. jPRG-style dialogue GUI with 2D character portraits.
+
+Based on the signal emitted, you can select which character to show and use metadata to pick the appropriate emote.
+For example, the default would be a neutral portrait, and you would have other ones for angry, happy etc.
+I would suggest creating 2 custom resources for this; a per-character file with all their emotions
+and then a resource which maps character names to per-character resources - although this can be a hard-coded dictionary too.
+
+If you don't plan on having the characters emote, you can use the raw character name to just set a single portrait.
+
+On top of emotes, you can also use the metadata to implement additional effects,
+like screen shake, playing sound effects or changing music.
+Some of these can also be achieved with regular dialogue scripts as well;
+the main difference is that events caused by character changes will trigger on showing new text,
+while scripted ones will trigger when the player requests the dialogue to proceed.
+This difference might seem subtle, but can have a big impact on the narrative.
 
 ### Changing camera angles
 
-Similar to character portraits, but change the active camera. This will of course require set-up specific to a scene you're crafting.
+One of the intended uses of the metadata feature; with each character change you can change the camera angle.
+This can be to show a character talking, to show a whole group of characters, maybe a background shot,
+or some specific part of the level, for example as a part of a tutorial.
 
-Camera angles don't have to be limited to one per character, but can show any part of a scene. For such cases, it would be better to emit a signal via script snippets rather than use the character names.
+This will require set-up specific to a scene you're crafting.
+The way I would do it is to connect the handler signal ([perhaps via a signal bus][signal-bus]) to a "camera handler" which will change cameras in the scene based on the metadata it receives. This camera handler could use the `@export` feature to pick any camera in a level.
+Or perhaps you could have cameras attached to each character; there is a lot of ways of doing this, and connecting the signal to where you need it is highly dependent on your game's architecture.
 
-To connect the camera changes to dialogue, connecting to an executor signal from the scene which changes camera. If you want to do this on character change and your scene doesn't have a clear access to the handler node, you can re-emit the signal from the handler via a singleton or use a group call.
+[signal-bus]: https://www.gdquest.com/tutorial/godot/design-patterns/event-bus-singleton/
 
 ### Separate speech bubbles for multiple characters
 
-This would take a fair bit of finessing, but you could create a GUI which attaches to characters and shows the current line on the appropriate one based on their name.
+I.E. a GUI which attaches to characters in world space and shows their dialogue, like in Kenshi:
 
-If I was to implement this, I would re-implement the dialogue GUI script which would use a group call with text to speech bubbles instead of directly setting the text on a single instance of a dialogue label. The group call would also forward the current character in order to route the text to the appropriate bubble.
-The speech bubbles would be attached to each character manually and hide when the entry is finished showing.
+<img src="https://staticdelivery.nexusmods.com/mods/736/images/1011/1011-1647737154-365762892.png" width="720" />
 
-### Character emotes
+This can be quite an advanced thing to do if you want to dynamically move the GUI based on a 2D/3D world position.
+Instead I would advice to simply attach GUI instances to each character in a way that will make it move along with their world position.
+In 3D this can be done with Label3D (note that it has no BBCode support).
 
-E.g. portraits with reactions, or special mid-dialogue animations.
+I would re-implement the dialogue GUI script to use `get_tree().call_group()` and generally be a "dispatcher" of sorts.
 
-This can be implemented with custom functions called from dialogue,
-or by storing each emotion as a separate character and trimming their name upon display.
-This might become a dedicated feature in the future.
+For example:
+
+```gdscript
+func play_dialogue(dialogue_entry: String):
+	get_tree().call_group("character_guis", "play_dialogue", current_character, dialogue_entry)
+	
+
+func _on_character_changed(char_name: String, meta: Array):
+	current_character = char_name
+```
+
+Then, each character GUI would hide text or show it based on whether the entry is "addressed" to them:
+
+```gdscript
+func play_dialogue(character_id: String, text: String):
+	if character_id == my_id:
+		# show text...
+		pass
+	else:
+		# hide text...
+		pass
+```
+
+The character GUIs would handle all the display and timing logic internally.
+
+Alternatively you can use a signal bus for this instead of groups, and connect from each of the character GUI nodes - it's a matter of preference.
 
 ### Automatic progress with no player input
 
-Some games need dialogue to proceed without input - e.g. when showing banter between characters during gameplay.
+Some games need dialogue to proceed without input - e.g. in Kenshi, when showing banter between characters during gameplay.
 
-This is already implemented in the default GUI as a timer which advances the dialogue after a selected amount of time passes after finishing printing the text entry. The timer simply calls the same function as the player input.
+This is already implemented in the default GUI; it is a timer which advances the dialogue after a selected amount of time passes since the text entry finishes printing. The timer simply calls the same function as the player input would.
 
 ### Audio playback
 
-At the moment the plugin doesn't have a dedicated feature for voiceovers.
-You would need to play each file via a function called from dialogue.
+At the moment the plugin doesn't have a dedicated feature for voice-overs.
+You would need to play each file using a unique ID set in character change metadata.
