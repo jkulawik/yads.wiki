@@ -23,6 +23,18 @@ Issues can be reported there or directly in this repository.
 - gettext / PO file translations
 - Partial compability with Jinja templates; this enables a degree of syntax highlighting in Github docs and VS Code.
 
+## Start here
+
+1. [[Basics]]
+2. [[Integrating the plugin]]
+3. [[Quick start]]
+
+At this stage you should have a working set-up to experiment with.
+Useful next steps:
+* If you need more than a simple text box with a character name, check out [[Extending the plugin for your use‐case]].
+* Before writing real dialogue you will definitely need to check out [[Conditional blocks and variables]].
+* Once you're familiar with writing dialogue, make sure to read about [[Good practices]].
+
 ## Terminology
 
 Throughout the documentation you will find terms which might not be self-explanatory.
