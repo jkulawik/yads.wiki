@@ -114,3 +114,12 @@ This is already implemented in the default GUI; it is a timer which advances the
 
 At the moment the plugin doesn't have a dedicated feature for voice-overs.
 You would need to play each file using a unique ID set in character change metadata.
+
+For example:
+
+```
+Person A (vo_person_a_001):
+It's alright.
+```
+Then, upon detecting a string starting with `vo_` in the metadata, I would play a sound file called `person_a_001.wav`.
+If this leads to stutter due to loading a longer audio file, I would preload them somewhere.
