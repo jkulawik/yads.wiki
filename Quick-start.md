@@ -20,6 +20,6 @@ You can click through the dialogue and read the source `.yads.txt` file to see w
 
 [4]: https://github.com/jkulawik/yads/wiki/Basics
 
-To write your own dialogue, right click somewhere in your Godot project (we have a `text/dialogue` folder sitting next to translation data`), then `Create New > TextFile`. We recommend to make the extension of these files be `.yads.txt`.
+To write your own dialogue, right click somewhere in your Godot project (we have a `text/dialogue` folder sitting next to translation data), then `Create New > TextFile`. We recommend to give these files a `.yads.txt` extension.
 
-To edit the file, simply double click it to open it in the script editor. If the file is not colored by default, go to `Edit > Syntax Highlighter (last item on the list)` and select YADS.
+To edit the file, simply double click it to open it in the script editor. If the file is not colored by default, go to `Edit > Syntax Highlighter` (last item on the list) and select YADS.
