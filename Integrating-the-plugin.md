@@ -55,7 +55,7 @@ Asides from variables stored in the dictionary, your dialogue code snippets have
 
 As shown in the [article about conditionals][2], this allows us to use constants to make scripts more meaningful.
 
-[2]: https://github.com/jkulawik/yads/wiki/Conditional-blocks-and-proper-variable-usage
+[2]: https://github.com/jkulawik/yads/wiki/Conditional-blocks-and-variables
 
 ```gdscript
 const NOT_STARTED = 0
