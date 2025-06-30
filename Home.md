@@ -1,3 +1,4 @@
+![](https://img.itch.zone/aW1nLzIxODk3NjMwLnBuZw==/original/TnZikq.png)
 # YADS Wiki
 Welcome to the documentation of Yet Another Dialogue System!
 
