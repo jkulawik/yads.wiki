@@ -19,7 +19,7 @@ Specifically, `DialogueLabel` and its parts should not be deleted without changi
 To customize the GUI, you will likely need to extend the `base_dialogue_gui.gd` script. You can also just reimplement it from scratch (it's not big) if you need really heavy customization, but this is very unlikely.
 
 The GUI is designed with a few things in mind:
-* YADS adheres to an MVC model; the GUI handles the presentation and input layer (i.e. showing text, choosing replies...) and sends signals back to the handler which handles the data.
+* YADS adheres to a MVC model; the GUI handles the presentation and input layer (i.e. showing text, choosing replies...) and sends signals back to the handler which handles the data.
 * The base script handles the parts of code which don't really need to be customized (such as spawning replies). Your main concern is overriding `play_dialogue()` and `on_character_changed()` and emitting the `entry_finished` and `next_entry_requested` signals at appropriate times.
 
 Most of these things have appropriate comments in their scripts, like those signals for example:
@@ -58,7 +58,7 @@ The built in GUI is not much more complicated than this, as most of its complexi
 
 The supplied handler has support for:
 * a typing animation (can be customized in `DialogueLabel` properties)
-* blip sounds for the above animation - you will need to fill them in with your own in the audio players attached to the `DialogueLabel`
+* blip sounds for the above animation - you will need to supply your own sound files to the audio players attached to the `DialogueLabel`
 * player input; the player has to press the selected action or the GUI itself in order to progress the dialogue
 * auto-progress; if you wish the dialogue to continue automatically, you can set how much time to wait after the whole dialogue is typed out before going to the next text. Replies still required player input.
 
