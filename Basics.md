@@ -1,6 +1,6 @@
 ## Dialogue files
 
-YADS dialogue files are simple text files. Godot seems to not have a way of registering custom text file extensions, so the plugin work on `.txt` files - I name mine `.yads.txt` for some extra clarity.
+YADS dialogue files are simple text files. Godot seems to not have a way of registering custom text file extensions, so the plugin works on `.txt` files - I name mine `.yads.txt` for some clarity.
 
 ## Basic syntax
 
@@ -9,9 +9,9 @@ They do not influence the dialogue.
 
 Lines starting with `===` are the start of a dialogue node and contain its name.
 For example, you might have a dialogue node: `=== start` to which the dialogue returns until the player exhausts all the options,
-or simply as the "main menu" of interactions.
+as a "main menu" of sorts.
 
-There is no syntax for an end of the node; they end when another one starts or when the files ends.
+Nodes end when another one starts or when the file ends.
 
 ## Text blocks
 
