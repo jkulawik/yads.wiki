@@ -57,7 +57,6 @@ When mixing block types, this extra reply usually leads to inconsistent behavior
 depending on how the condition is evaluated, this reply will show up at different times during dialogue.
 
 ```jinja
-# AVOID THIS
 Some text.
 -> Reply 1.
 
@@ -68,6 +67,7 @@ Some text.
 
 	Additional text.
 {% endif %}
+# AVOID THIS:
 -> Reply 3.
 ```
 
@@ -79,12 +79,12 @@ We can move the last reply before the condition to achieve the same effect witho
 ```jinja
 # This is ok
 Some text.
--> A reply.
--> One more reply.
+-> Reply 1.
+-> Reply 3.
 {% if b == 7 %}
-	-> Some reply.
+	-> Reply 2A.
 {% else %}
-	-> Another reply.
+	-> Reply 2B.
 
 	Additional text.
 {% endif %}
@@ -102,7 +102,7 @@ and in conditional statements put after starting a reply list.
 
 ### Recommended styles
 
-#### Every branch starts with the same data type
+#### Every branch contains one data type
 ```jinja
 # This is ok
 Some text.
@@ -122,6 +122,7 @@ Some text.
 	Text version 2.
 {% endif %}
 ```
+#### Mixed branches start with the same data type
 ```jinja
 # This is also ok
 {% if b == 7 %}
@@ -133,6 +134,7 @@ Some text.
 but this one doesn't have to - as long as both branches start with text.
 {% endif %}
 ```
+#### Separate conditions with the same data type
 ```jinja
 # This is also ok - note the separate conditions
 Some text.
@@ -166,28 +168,14 @@ Some text.
 
 #### Avoid: optional text between replies
 ```jinja
-# AVOID THIS
-{% x ?= 1 %}
 Some text.
--> Reply 1.
-{% if x == 1 %}
+-> Default reply
+{% if a == 7 %}
+	# AVOID THIS:
 	More text.
-	-> Reply 2.
+	-> Reply 1
 {% endif %}
--> Reply 3.
-
-Even more text.
-```
-However, this is ok - although not recommended. Note the lack of `Reply 1`:
-```jinja
-# Ok
-{% x ?= 1 %}
-Some text.
-{% if x == 1 %}
-	More text.
-	-> Reply 2.
+{% if b == 7 %}
+	-> Reply 2
 {% endif %}
--> Reply 3.
-
-Even more text.
 ```
