@@ -75,7 +75,7 @@ Some text.
 
 `{% x ?= 7 %}` sets the given value only if the variable does not exist.
 This is necessary in many ways when writing real dialogue, as trying to access a nonexistent variable in a condition will cause errors,
-and using `{% x = 7 %}` will overwrite the value when we might not want it to.
+and using `{% x = 7 %}` will overwrite the value, which might be unwanted.
 
 ```jinja
 === some_node
@@ -87,9 +87,9 @@ and using `{% x = 7 %}` will overwrite the value when we might not want it to.
 {% endif %}
 ```
 
-If x was previously set to 1, it will not be set to 0. This allows us to check variables which are set in other parts of the dialogue, but give them a default value to check for if we enter this node first.
+If x was previously set to 1, `?=` will **_not_** set x to 0. This allows us to test variables which are set in other dialogue nodes without overwriting them. Think of it as an optional default value.
 
-In short, when accessing a variable in a condition, it is advised to first make sure it exists by using this operator.
+When accessing a variable in a condition, it is advised to first make sure it exists by using this operator.
 
 ## Mixing content types
 
@@ -147,23 +147,24 @@ That's all for now, see you later.
 {% diego_exposition_state = FINISHED %}
 ```
 
-## Advanced mixing
+## Advanced mixing and internal mechanisms
 
-There are some things to keep in mind when doing more exotic combinations of conditions, their contents and the blocks that surround them.
+There are a few things to keep in mind when writing exotic combinations of conditions and block types.
 
-### Resolving blocks when searching for replies
+### How the plugin resolves conditional blocks when searching for replies
 
-After displaying a text block, the handler searches for subsequent reply blocks.
-To find all the possible replies, the handler goes through the next blocks and executes them if necessary:
-- Dummy block commands get ran on the spot
-- Conditional blocks are resolved depending on their contents
-- Text blocks end the search on the spot
+After displaying a text block, the handler searches for reply blocks until text is encountered.
+To find all the possible replies, the handler continues evaluating blocks:
+- Dummy block commands are ran
+- Text blocks end the search
+- Conditional blocks are resolved depending on their contents - this is the part which needs extra explanation.
 
-Before resolving (a.k.a. evaluating) a conditional block,
-the handler looks inside all of its branches to see if it can return a reply.
-If it cannot, the search for replies is finished.
+Before resolving (evaluating) a conditional statement,
+the handler looks inside all of its branches to see if they can return a reply.
+If all branches of the conditional statement start with text blocks,
+the search is terminated, because the conditional statement cannot add replies to our current block.
 
-This behavior is important in the following example:
+Let's look at a few examples.
 
 ```jinja
 {% b ?= 9 %}
@@ -176,10 +177,12 @@ For the sake of simplicity, we'll give only one choice to the player.
 	Common sense will say this would appear - and it will.
 {% endif %}
 ```
+The conditional block has no replies, so we end searching for replies, having found only one.
 
 However, if your conditional block contains a reply as the first block inside one of the branches,
-the conditional statement will have to be resolved before the player makes a choice,
-which can result in confusion.
+the conditional statement will have to be resolved before the player makes a choice.
+
+This can result in confusion **if you set a variable and then try to check it immediately afterwards**.
 
 ```jinja
 -> Set b to 7.
@@ -206,10 +209,12 @@ and at that time the value of b was still 9, not 7.
 
 ```
 
-This behavior should not be an issue in regular dialogue, but is something worth keeping in mind while debugging.
+This behavior should not pop up often when writing regular dialogue, but is worth keeping in mind while debugging.
 It is also an argument why you should be careful with combinations of block types inside and after conditional statements.
 
 ### Replies after conditional blocks with mixed content
+
+This behavior also affects situations where you add text inside a reply list - this is unadvised.
 
 ```jinja
 {% x ?= 1 %}
