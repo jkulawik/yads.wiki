@@ -31,9 +31,9 @@ If the dialogue reaches the end of a node without jumping to another node, the d
 
 ## Character changes
 
-Starting a block with text + `:` will cause a change of character.
-One a character name has been set, it remains until the next name appears.
-Character names are reset to empty when changing dialogue nodes.
+Starting a block with a line that ends with `:` will change the speaking character.
+Once a character name has been set, it remains until another character change appears.
+However, character names are reset (to an empty string) when changing dialogue nodes.
 
 ```
 Person A:
@@ -52,6 +52,7 @@ Person A (relaxed, camera_2):
 It's alright.
 ```
 
+This metadata is emitted from the dialogue handler as a string array.
 More about character changes in [Extending the plugin for your use-case][2].
 
 [2]: https://github.com/jkulawik/yads/wiki/Extending-the-plugin-for-your-use%E2%80%90case
@@ -71,39 +72,13 @@ Line breaks in replies are allowed.
 This is a text block, which will appear after picking a reply.
 ```
 
-## Commands
+## Commands / code snippets
 
-Both commands and conditional statements are surrounded by `{%` and `%}`.
-They can be added both to regular text and replies.
-Each of them can have multiple commands, this is done by simply adding another one in a new line.
+Commands are surrounded by `{%` and `%}`. They can be added to regular text and to replies.
 
-Commands under text blocks are ran after the player interacts with the displayed text.
-Commands under replies will run when clicking the reply.
+Commands can be chained; this is done by simply adding another one in a new line.
+Indentation is optional and not interpreted by the parser.
 
-There are 4 types of commands:
-- `{% finish %}` ends the dialogue after the player interacts with the current text or after selecting a reply.
-- `{% goto node_name %}` - jumps the dialogue to the node called `node_name`
-- Variable assignment, which comes in two flavors:
-   - `{% x = 7 %}` sets the variable directly
-   - `{% x ?= 7 %}` sets the given value only if the variable does not exist. This will be covered in more detail in the conditional blocks section.
-- Function calls: `{% do_something("abc", x) %}`. You can implement your own functions in GDScript as part of the plugin integration.
-
-Variables can contain primitives other than numbers, of course.
-```jinja
-{% x = 3.5 %}
-{% x = "abc" %}
-```
-
-On top of that, the right hand side is evaluated as an expression, allowing you to do put many things there:
-```jinja
-{% x = some_number_returning_function() + 6 %}
-{% x = some_string_returning_function() + "_suffix" %}
-{% x = A_CONSTANT_WHICH_MEANS_SOMETHING %}
-```
-In particular, I use constants to encode conversation and quests states, such as `NOT_STARTED = 0`, `IN_PROGRESS = 1`, etc.
-These constants have to be defined in the object which runs the commands, which is covered on the integration page.
-
-This is how you attach commands to blocks. Indentation is optional and is not interpreted by the parser.
 ```jinja
 This text will set x to 3.
 {% x = 3 %}
@@ -116,6 +91,35 @@ This text will set x to 3.
 -> End conversation.
 	{% finish %}
 ```
+
+Commands under text blocks are ran after the player interacts with the displayed text.
+Commands under replies will run when clicking the reply.
+
+There are 4 types of commands:
+- `{% finish %}` ends the dialogue.
+- `{% goto node_name %}` - jumps the dialogue to the node called `node_name`
+- Variable assignment, which comes in two flavors:
+   - `{% x = 7 %}` sets the variable directly
+   - `{% x ?= 7 %}` sets the given value only if the variable does not exist. This will be covered in more detail in the article about conditionals and variables.
+- Function calls: `{% do_something("abc", x) %}`. You can implement your own functions in GDScript as a part of the [plugin integration][integr].
+Certain GDScript features like emitting signals can also be used here.
+
+[integr]: https://github.com/jkulawik/yads/wiki/Integrating-the-plugin
+
+Variables can contain primitives other than integers, of course.
+```jinja
+{% x = 3.5 %}
+{% x = "abc" %}
+```
+
+The right side of variable assignment is evaluated as an expression, allowing you to put many things there:
+```jinja
+{% x = some_number_returning_function() + 6 %}
+{% x = some_string_returning_function() + "_suffix" %}
+{% x = A_CONSTANT_WHICH_MEANS_SOMETHING %}
+```
+In particular, I use constants to clarify conversation and quests states, such as `NOT_STARTED = 0`, `IN_PROGRESS = 1`, etc.
+These constants have to be defined in the object which runs the commands, which is covered on the integration page.
 
 ## Example dialogue
 
@@ -139,4 +143,4 @@ Mitochondria is the powerhouse of the cell.
 
 You will see how to work with variables in the article about [conditional statements][1].
 
-[1]: https://github.com/jkulawik/yads/wiki/Conditional-blocks
+[1]: https://github.com/jkulawik/yads/wiki/Conditional-blocks-and-variables
