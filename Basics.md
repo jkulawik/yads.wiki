@@ -6,6 +6,14 @@ YADS dialogue files are simple text files. Godot seems to not have a way of regi
 
 Lines starting with `#` are comments.
 They do not influence the dialogue.
+Jinja-style comments are also supported; this style will be used in the documentation to make use of GitHub syntax highlighting.
+
+```jinja
+# Comment
+{# Comment #}
+{# These can 
+be multiline. #}
+```
 
 Lines starting with `===` are the start of a dialogue node and contain its name.
 For example, you might have a dialogue node: `=== start` to which the dialogue returns until the player exhausts all the options,
