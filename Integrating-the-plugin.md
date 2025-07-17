@@ -72,7 +72,7 @@ func get_item_count(item_id: String):
 
 Now you can do stuff like this in dialogue:
 
-```liquid
+```jinja
 === example1
 Something is about to go down!
 {% some_event.emit() %}
