@@ -116,8 +116,8 @@ If the player reads the exposition, coming back to the dialogue will result in t
 
 ```jinja
 === router
-# Let's suppose we have defined these constants in our integration script.
-# They will likely just correspond to 0,1,2 but are more readable as named constants
+{# Let's suppose we have defined these constants in our integration script.
+They will likely just correspond to 0,1,2 but are more readable as named constants #}
 {% diego_exposition_state ?= NOT_STARTED %}
 
 {% if diego_exposition_state == NOT_STARTED %}
