@@ -22,7 +22,7 @@ Issues can be reported there or directly in this repository.
 - GUI customization with a a fully realized example GUI
 - Syntax highlighter for the Godot editor
 - gettext / PO file translations
-- Partial compability with Jinja templates; this enables a degree of syntax highlighting in Github docs and VS Code.
+- Partial compability with Jinja and Twig template languages; this enables a degree of syntax highlighting in GitHub docs, Discord and VS Code.
 
 ## Start here
 
