@@ -67,7 +67,7 @@ Some text.
 
 	Additional text.
 {% endif %}
-# AVOID THIS:
+{# AVOID THIS: #}
 -> Reply 3.
 ```
 
@@ -77,7 +77,7 @@ Reply 3 will appear along Reply 1 and 2A when `b==7`, but otherwise:
 
 We can move the last reply before the condition to achieve the same effect without this confusing behavior:
 ```jinja
-# This is ok
+{# This is ok #}
 Some text.
 -> Reply 1.
 -> Reply 3.
@@ -104,7 +104,7 @@ and in conditional statements put after starting a reply list.
 
 #### Every branch contains one data type
 ```jinja
-# This is ok
+{# This is ok #}
 Some text.
 -> A reply.
 {% if b == 7 %}
@@ -114,7 +114,7 @@ Some text.
 {% endif %}
 ```
 ```jinja
-# This is ok
+{# This is ok #}
 Some text.
 {% if b == 7 %}
 	Text version 1.
@@ -124,7 +124,7 @@ Some text.
 ```
 #### Mixed branches start with the same data type
 ```jinja
-# This is also ok
+{# This is also ok #}
 {% if b == 7 %}
 	More text.
 	-> Replies here are ok.
@@ -136,7 +136,7 @@ but this one doesn't have to - as long as both branches start with text.
 ```
 #### Separate conditions with the same data type
 ```jinja
-# This is also ok - note the separate conditions
+{# This is also ok - note the separate conditions #}
 Some text.
 -> Default reply
 {% if a == 7 %}
@@ -151,7 +151,7 @@ Some text.
 
 #### Avoid: mixing text and replies
 ```jinja
-# AVOID THIS
+{# AVOID THIS #}
 Some text.
 -> A reply.
 
@@ -171,7 +171,7 @@ Some text.
 Some text.
 -> Default reply
 {% if a == 7 %}
-	# AVOID THIS:
+	{# AVOID THIS: #}
 	More text.
 	-> Reply 1
 {% endif %}
