@@ -65,6 +65,14 @@ More about character changes in [Extending the plugin for your use-case][2].
 
 [2]: https://github.com/jkulawik/yads/wiki/Extending-the-plugin-for-your-use%E2%80%90case
 
+If you need to unset the name on demand,
+or pass metadata without giving a character name, you can use the special `NO_NAME` name, e.g:
+```
+NO_NAME(metadata_tag):
+Character names can also be reset with the special NO_NAME name.
+These blocks can contains metadata as any other character change.
+```
+
 ## Replies
 Replies are denoted by starting a line with `->`.
 The handler searches for replies after displaying a text block and displays them for the player to choose - if any are found.
